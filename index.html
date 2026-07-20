@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ultrabox by Ultrachamps</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Keep Yellow Background */
+      --yellow: #FFE162;
+      /* New Palette Colors */
+      --blue: #1E459F;
+      --red: #CF2A2A;
+      --mustard: #FABD32;
+      --beige: #E1DCCA;
+      
+      --white: #ffffff;
+    }
+
+    body { 
+      font-family: 'Inter', sans-serif; 
+      color: var(--blue);
+      overflow-x: hidden;
+      background-color: var(--yellow);
+    }
+
+    /* Common Utils */
+    .text-red { color: var(--red); }
+    .bg-red { background-color: var(--red); }
+    .text-blue { color: var(--blue); }
+    .bg-blue { background-color: var(--blue); }
+    .text-mustard { color: var(--mustard); }
+    .bg-mustard { background-color: var(--mustard); }
+    .text-beige { color: var(--beige); }
+    .bg-beige { background-color: var(--beige); }
+
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--blue);
+      font-weight: 700;
+    }
+    
+    .text-body {
+      color: var(--blue);
+      opacity: 0.85;
+    }
+
+    /* -------------------------------------
+       MOVING TEXTURED BACKGROUND
+       ------------------------------------- */
+    .ribbed-bg {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: -2;
+      background-color: var(--yellow);
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0) 10px,
+        rgba(30, 69, 159, 0.04) 10px,
+        rgba(30, 69, 159, 0.04) 20px
+      );
+      background-size: 20px 100%;
+      animation: move-ribs 3s linear infinite;
+    }
+    @keyframes move-ribs {
+      from { background-position: 0 0; }
+      to { background-position: 20px 0; }
+    }
+
+    /* -------------------------------------
+       MOVING PIXEL BAGS IN BACKGROUND
+       ------------------------------------- */
+    .pixel-bag {
+      position: fixed;
+      z-index: -1;
+      width: 10px; height: 10px;
+      background: transparent;
+      opacity: 0.35;
+      box-shadow: 
+        20px 0 var(--bag-color),
+        10px 10px var(--bag-color), 20px 10px var(--bag-color), 30px 10px var(--bag-color),
+        0 20px var(--bag-color), 10px 20px var(--bag-color), 20px 20px var(--bag-color), 30px 20px var(--bag-color), 40px 20px var(--bag-color),
+        0 30px var(--bag-color), 10px 30px var(--screen-color), 20px 30px var(--screen-color), 30px 30px var(--screen-color), 40px 30px var(--bag-color),
+        0 40px var(--bag-color), 10px 40px var(--screen-color), 20px 40px var(--screen-color), 30px 40px var(--screen-color), 40px 40px var(--bag-color),
+        0 50px var(--bag-color), 10px 50px var(--bag-color), 20px 50px var(--bag-color), 30px 50px var(--bag-color), 40px 50px var(--bag-color),
+        0 60px var(--bag-color), 10px 60px var(--bag-color), 20px 60px var(--bag-color), 30px 60px var(--bag-color), 40px 60px var(--bag-color),
+        10px 70px #111, 30px 70px #111;
+    }
+    
+    .bag-1 { 
+      --bag-color: var(--blue);
+      --screen-color: var(--beige);
+      animation: floatBag1 18s linear infinite; 
+    }
+    .bag-2 { 
+      --bag-color: var(--red);
+      --screen-color: var(--mustard);
+      animation: floatBag2 24s linear infinite; animation-delay: -5s; 
+    }
+    .bag-3 { 
+      --bag-color: #8C52FF; /* Purple Max */
+      --screen-color: var(--white);
+      animation: floatBag3 20s linear infinite; animation-delay: -12s; 
+    }
+    .bag-4 { 
+      --bag-color: #6CA68B; /* Green Pro */
+      --screen-color: var(--white);
+      animation: floatBag4 26s linear infinite; animation-delay: -8s; 
+    }
+
+    @keyframes floatBag1 {
+      0% { transform: translate(-100px, 110vh) scale(3) rotate(10deg); }
+      100% { transform: translate(110vw, -100px) scale(3) rotate(-10deg); }
+    }
+    @keyframes floatBag2 {
+      0% { transform: translate(110vw, 80vh) scale(2.5) rotate(-15deg); }
+      100% { transform: translate(-100px, -100px) scale(2.5) rotate(5deg); }
+    }
+    @keyframes floatBag3 {
+      0% { transform: translate(20vw, 110vh) scale(2) rotate(5deg); }
+      100% { transform: translate(80vw, -100px) scale(2) rotate(20deg); }
+    }
+    @keyframes floatBag4 {
+      0% { transform: translate(70vw, -100px) scale(3.5) rotate(-5deg); }
+      100% { transform: translate(-100px, 110vh) scale(3.5) rotate(15deg); }
+    }
+
+    /* -------------------------------------
+       FROSTED SILVER/WHITE CARDS
+       ------------------------------------- */
+    .glass-card {
+      background: rgba(248, 249, 250, 0.92); /* Silver/White tint, highly opaque */
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 1);
+      box-shadow: 0 8px 24px rgba(30, 69, 159, 0.06);
+      border-radius: 1.5rem;
+      padding: 2.5rem 1.5rem;
+      height: 100%;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(30, 69, 159, 0.12);
+      background: rgba(255, 255, 255, 0.98);
+    }
+    
+    .icon-box {
+      width: 64px; height: 64px;
+      background: rgba(30, 69, 159, 0.1);
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--blue);
+      margin: 0 auto 1.5rem auto;
+      transition: all 0.3s ease;
+    }
+    .glass-card:hover .icon-box {
+      transform: scale(1.1) rotate(5deg);
+      background: var(--blue);
+      color: var(--beige);
+    }
+
+    .icon-box.red {
+      background: rgba(207, 42, 42, 0.1);
+      color: var(--red);
+    }
+    .glass-card:hover .icon-box.red {
+      background: var(--red);
+      color: var(--beige);
+    }
+    
+    .icon-box.mustard {
+      background: rgba(250, 189, 50, 0.2);
+      color: #b8860b;
+    }
+    .glass-card:hover .icon-box.mustard {
+      background: var(--mustard);
+      color: var(--blue);
+    }
+
+    /* Neo-Brutalist Cards */
+    .neo-card {
+      background: var(--white);
+      border: 3px solid var(--blue);
+      border-radius: 1rem;
+      box-shadow: 6px 6px 0 rgba(30, 69, 159, 1);
+      overflow: hidden;
+      transition: all 0.2s ease;
+      height: 100%;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+    }
+    .neo-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 rgba(30, 69, 159, 1);
+    }
+    .neo-card-header {
+      padding: 2rem 1.5rem;
+      border-bottom: 3px solid var(--blue);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .neo-card-body {
+      padding: 1.5rem;
+      flex: 1;
+    }
+
+    /* Neo-Brutalist Split Cards (Reference Image 2) */
+    .neo-split-card {
+      border: 3px solid var(--blue);
+      box-shadow: 6px 6px 0 rgba(30, 69, 159, 1);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: var(--white);
+      transition: all 0.2s ease;
+      position: relative;
+      text-align: left;
+      border-radius: 0;
+    }
+    .neo-split-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 rgba(30, 69, 159, 1);
+    }
+    .neo-split-top {
+      background: var(--white);
+      padding: 3rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 3px solid var(--blue);
+    }
+    .neo-split-bottom {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .neo-split-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 1rem;
+    }
+    .neo-split-line {
+      height: 3px;
+      background: var(--blue);
+      width: 100%;
+    }
+    .neo-split-line:last-child {
+      width: 60%;
+    }
+
+    /* Pricing Card Animation */
+    @keyframes pricePulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    @keyframes borderGlow {
+      0% { box-shadow: 8px 8px 0 rgba(30,69,159,1); }
+      50% { box-shadow: 12px 12px 0 rgba(207,42,42,1); }
+      100% { box-shadow: 8px 8px 0 rgba(30,69,159,1); }
+    }
+    .pricing-card-neo {
+      background-color: #FFFAF0; /* Ivory color */
+      border: 4px solid var(--blue);
+      border-radius: 1.5rem;
+      padding: 3rem 2rem;
+      animation: borderGlow 3s infinite;
+      position: relative;
+      overflow: hidden;
+      transform: rotate(-1deg);
+      transition: all 0.3s;
+    }
+    .pricing-card-neo:hover {
+      transform: rotate(0) scale(1.02);
+    }
+    .price-text-animated {
+      animation: pricePulse 2s infinite ease-in-out;
+      display: inline-block;
+      text-shadow: 3px 3px 0 rgba(30,69,159,0.2);
+    }
+    .pricing-badge {
+      position: absolute;
+      top: 25px;
+      right: -40px;
+      background: var(--red);
+      color: var(--white);
+      padding: 0.5rem 4rem;
+      font-weight: 900;
+      font-size: 1.1rem;
+      transform: rotate(45deg);
+      border: 3px solid var(--blue);
+      box-shadow: 3px 3px 0 var(--blue);
+      z-index: 10;
+    }
+
+    /* Team Stack Cards */
+    .team-stack-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding-top: 3rem;
+      gap: 1rem;
+    }
+    .team-stack-card {
+      width: 220px;
+      padding: 2rem 1.5rem;
+      color: var(--white);
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.8);
+      border: 3px solid #111;
+      position: relative;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      margin: 0 -15px; /* Overlap */
+      cursor: pointer;
+      text-align: left;
+    }
+    @media (max-width: 768px) {
+      .team-stack-card { margin: 10px 0; width: 100%; max-width: 280px; }
+      .team-stack-container { flex-direction: column; align-items: center; }
+    }
+    .team-stack-card:hover {
+      transform: translateY(-20px) scale(1.05) !important;
+      z-index: 10 !important;
+      box-shadow: 8px 8px 0 rgba(0,0,0,0.8);
+    }
+    .team-card-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      border-bottom: 3px solid currentColor;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+      line-height: 1.1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .team-card-role {
+      font-weight: 600;
+      font-size: 1.1rem;
+      list-style-type: none;
+      padding-left: 0;
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .team-card-role li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+    }
+    /* Stickers */
+    .team-sticker {
+      position: absolute;
+      top: -25px;
+      right: -10px;
+      width: 50px;
+      height: 50px;
+      background: white;
+      border-radius: 50%;
+      border: 3px solid #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111;
+      box-shadow: 3px 3px 0 #111;
+      z-index: 2;
+    }
+
+    /* Signpost FAQ */
+    .signpost-container {
+      position: relative;
+      margin: 3rem auto;
+      padding: 2rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      max-width: 900px;
+    }
+    .sign-pole {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      background-color: #111;
+      border-radius: 10px;
+      z-index: 1;
+    }
+    .sign-pole::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 20px;
+      background: #111;
+      border-radius: 50% 50% 0 0;
+    }
+    .sign-pole::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 14px;
+      background: #111;
+      border-radius: 10px 10px 0 0;
+    }
+    
+    .sign-wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+    .sign {
+      padding: 1rem 2rem;
+      border: 3px solid #111;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 4px 4px 0 #111;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s;
+    }
+    /* Rounded corners for signs based on direction */
+    .sign-wrapper.left-pointing .sign {
+      border-top-left-radius: 40px;
+      border-bottom-left-radius: 40px;
+    }
+    .sign-wrapper.right-pointing .sign {
+      border-top-right-radius: 40px;
+      border-bottom-right-radius: 40px;
+    }
+    .sign-wrapper.rounded-sign .sign {
+      border-radius: 40px;
+    }
+
+    .sign:hover {
+      transform: scale(1.05) !important;
+      z-index: 10;
+    }
+    
+    /* Answer Popups */
+    .sign-answer {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #fff;
+      border: 3px solid #111;
+      padding: 1rem 1.5rem;
+      border-radius: 1rem;
+      width: 280px;
+      box-shadow: 4px 4px 0 rgba(0,0,0,1);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      color: #111;
+      font-weight: 600;
+      font-size: 1rem;
+      z-index: 10;
+      text-align: left;
+    }
+    
+    .sign-wrapper.left-pointing .sign-answer {
+      right: calc(50% + 180px);
+      transform: translate(-20px, -50%);
+    }
+    .sign-wrapper.left-pointing:hover .sign-answer {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(0, -50%);
+    }
+    
+    .sign-wrapper.right-pointing .sign-answer {
+      left: calc(50% + 180px);
+      transform: translate(20px, -50%);
+    }
+    .sign-wrapper.right-pointing:hover .sign-answer {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(0, -50%);
+    }
+    .sign-wrapper.rounded-sign .sign-answer {
+      left: calc(50% + 180px);
+      transform: translate(20px, -50%);
+    }
+    .sign-wrapper.rounded-sign:hover .sign-answer {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(0, -50%);
+    }
+    
+    @media (max-width: 900px) {
+      .sign-answer {
+        position: static;
+        transform: none !important;
+        margin-top: 1rem;
+        width: 90%;
+        max-width: 350px;
+        margin-left: auto;
+        margin-right: auto;
+        display: none;
+      }
+      .sign-wrapper:hover {
+        flex-direction: column;
+        align-items: center;
+      }
+      .sign-wrapper:hover .sign-answer {
+        display: block;
+        opacity: 1;
+        visibility: visible;
+      }
+      .sign-wrapper.left-pointing .sign-answer, 
+      .sign-wrapper.right-pointing .sign-answer,
+      .sign-wrapper.rounded-sign .sign-answer {
+        left: auto; right: auto;
+      }
+    }
+
+    /* Buttons */
+    .btn-main {
+      background-color: var(--blue);
+      color: var(--white);
+      border: 2px solid var(--blue);
+      transition: all 0.3s ease;
+      font-weight: 700;
+    }
+    .btn-main:hover {
+      background-color: var(--mustard);
+      color: var(--blue);
+      border-color: var(--mustard);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(30, 69, 159, 0.25);
+    }
+    
+    .btn-outline-light-theme {
+      background-color: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+      transition: all 0.3s ease;
+      font-weight: 700;
+    }
+    .btn-outline-light-theme:hover {
+      background-color: var(--white);
+      color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    /* Progress bar */
+    .progress-bar {
+      position: fixed; top: 0; left: 0;
+      height: 5px; width: 0%; z-index: 60;
+      background: var(--red);
+    }
+
+    /* Video Embed */
+    .about-video {
+      aspect-ratio: 4 / 3;
+      border-radius: 1.5rem;
+      box-shadow: 8px 8px 0 var(--blue);
+      transition: all 0.4s ease;
+      overflow: hidden;
+      border: 4px solid var(--blue);
+      position: relative;
+    }
+    .about-video:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 12px 12px 0 var(--blue);
+    }
+    .about-video video { width: 100%; height: 100%; object-fit: cover; }
+    .video-label {
+      position: absolute; bottom: 1.5rem; left: 1.5rem;
+      font-size: 0.85rem; font-weight: 900; color: var(--blue);
+      background: var(--mustard);
+      border: 2px solid var(--blue);
+      box-shadow: 2px 2px 0 var(--blue);
+      padding: 0.5rem 1rem; border-radius: 2rem;
+    }
+
+    /* Product Images */
+    .product-img {
+      filter: drop-shadow(0 15px 25px rgba(30, 69, 159, 0.15));
+      transition: transform 0.4s ease;
+    }
+    .glass-card:hover .product-img {
+      transform: scale(1.08);
+    }
+
+    /* Lists for Specs & Box */
+    .spec-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 0; border-bottom: 2px dashed var(--blue);
+    }
+    .spec-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .spec-item span { color: var(--blue); font-weight: 700; font-size: 1.1rem; }
+    .spec-item strong { color: var(--red); font-weight: 900; font-size: 1.1rem; text-shadow: 1px 1px 0 rgba(30,69,159,0.1); }
+    
+    .box-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1rem; }
+    .box-list li {
+      padding: 1rem 1.25rem; font-size: 1.1rem; color: var(--blue);
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--beige);
+      border: 3px solid var(--blue);
+      border-radius: 0.75rem;
+      font-weight: 800;
+      box-shadow: 4px 4px 0 var(--blue);
+      transition: all 0.2s ease;
+    }
+    .box-list li:hover { 
+      background: var(--mustard); 
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--blue);
+    }
+
+    /* Sticky CTA */
+    .sticky-cta {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(225, 220, 202, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(30, 69, 159, 0.1);
+    }
+  </style>
+
+</head>
+<body class="relative">
+
+<!-- Moving Textured Background & Pixel Bags -->
+<div class="ribbed-bg"></div>
+<div class="pixel-bag bag-1"></div>
+<div class="pixel-bag bag-2"></div>
+<div class="pixel-bag bag-3"></div>
+<div class="pixel-bag bag-4"></div>
+
+<div class="progress-bar" id="progress"></div>
+
+<!-- Hero Section -->
+<section class="relative h-[100vh] overflow-hidden flex items-center border-b-[4px] border-white/50">
+  <!-- Background Video -->
+  <div class="absolute inset-0 z-0">
+    <video autoplay muted loop playsinline class="w-full h-full object-cover">
+      <source src="./assets/video/hero-video1.mp4" type="video/mp4" />
+    </video>
+    <!-- Gradient overlay: Left side dark (to read text), right side clear (to see video) -->
+    <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-black/10"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 container mx-auto px-4 h-full d-flex align-items-center">
+    <div class="max-w-2xl text-white">
+      <h1 class="display-3 fw-bold mb-3 tracking-tight text-white">
+        Ultrabox
+      </h1>
+
+      <h2 class="fs-2 fw-semibold mb-4 text-mustard">
+        The Future of Smart Storage for Children
+      </h2>
+
+      <p class="fs-5 text-white/90 mb-5 leading-relaxed">
+        An AI-powered storage companion designed to keep children’s belongings
+        <strong class="text-white">safe, organized, and intelligent</strong> — built for modern homes and smarter parenting.
+      </p>
+
+      <div class="d-flex gap-3 flex-wrap">
+        <a href="#pricing" class="btn btn-main btn-lg rounded-pill px-5 shadow-lg">
+          Pre-Book Now
+        </a>
+        <a href="#about" class="btn btn-outline-light-theme btn-lg rounded-pill px-5 fw-bold">
+          Learn More
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trusted by Parents -->
+<section class="container py-5 mt-5 position-relative z-10" data-aos="fade-up">
+  <div class="text-center mb-5">
+    <h3 class="fw-bold display-6 text-blue">Trusted by Parents. Proven in Practice.</h3>
+    <p class="text-body mt-2 fs-5">Designed with safety, intelligence, and real-world validation.</p>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="glass-card">
+        <div class="icon-box">
+          <i data-lucide="star" class="w-8 h-8"></i>
+        </div>
+        <h5 class="fw-bold">1,000+ Parents</h5>
+        <p class="mb-0 mt-2 text-body">Trusted by families during pilot deployments.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="glass-card">
+        <div class="icon-box red">
+          <i data-lucide="school" class="w-8 h-8"></i>
+        </div>
+        <h5 class="fw-bold text-red">School-Tested</h5>
+        <p class="mb-0 mt-2 text-body">Evaluated in real classroom and storage environments.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="glass-card">
+        <div class="icon-box mustard">
+          <i data-lucide="shield-check" class="w-8 h-8"></i>
+        </div>
+        <h5 class="fw-bold">Child-Safe Design</h5>
+        <p class="mb-0 mt-2 text-body">Safety-reviewed with a child-first design approach.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Choose Your Ultrabox -->
+<section class="container py-5 position-relative z-10 mt-4" data-aos="fade-up">
+  <h2 class="text-center fw-bold mb-5 display-5 text-blue">Choose Your Ultrabox</h2>
+  <div class="grid md:grid-cols-3 gap-8">
+    <div class="neo-card transform md:translate-y-4">
+      <div class="neo-card-header bg-beige">
+        <img src="./assets/images/Ultrabox New 1.png" class="img-fluid rounded-3 product-img mx-auto h-48 object-contain" alt="Ultrabox Core" />
+      </div>
+      <div class="neo-card-body">
+        <h5 class="fw-bold fs-4">Ultrabox Core</h5>
+        <div class="mt-3 mb-3 d-flex flex-column gap-3">
+          <div class="d-flex align-items-center justify-content-between gap-2 border-bottom border-blue pb-2">
+             <span class="text-sm font-semibold whitespace-nowrap">Essential AI</span>
+             <div class="d-flex text-mustard">
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 text-gray-300"></i>
+                <i data-lucide="star" class="w-4 h-4 text-gray-300"></i>
+             </div>
+          </div>
+          <div class="d-flex align-items-center justify-content-between gap-2 border-bottom border-blue pb-2">
+             <span class="text-sm font-semibold whitespace-nowrap">Standard Battery</span>
+             <div class="d-flex text-mustard">
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 text-gray-300"></i>
+                <i data-lucide="star" class="w-4 h-4 text-gray-300"></i>
+             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="neo-card scale-105" style="position: relative;">
+      <div class="neo-card-header bg-mustard" style="position: relative;">
+        <div style="position: absolute; top: 16px; right: 16px; background: #fff; border: 2px solid var(--blue); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 800; box-shadow: 2px 2px 0 var(--blue); z-index: 5; color: var(--blue);">
+          Most Popular
+        </div>
+        <img src="./assets/images/Ultrabox New 3.png" class="img-fluid rounded-3 product-img mx-auto h-48 object-contain" alt="Ultrabox Pro" />
+      </div>
+      <div class="neo-card-body">
+        <h5 class="fw-bold fs-3 text-red">Ultrabox Pro</h5>
+        <div class="mt-3 mb-3 d-flex flex-column gap-3">
+          <div class="d-flex align-items-center justify-content-between gap-2 border-bottom border-blue pb-2">
+             <span class="text-sm font-semibold whitespace-nowrap">GPS & Face ID</span>
+             <div class="d-flex text-mustard">
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+             </div>
+          </div>
+          <div class="d-flex align-items-center justify-content-between gap-2 border-bottom border-blue pb-2">
+             <span class="text-sm font-semibold whitespace-nowrap">Advanced Safety</span>
+             <div class="d-flex text-mustard">
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 text-gray-300"></i>
+             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="neo-card transform md:translate-y-4">
+      <div class="neo-card-header bg-beige">
+        <img src="./assets/images/Ultrabox New 2.png" class="img-fluid rounded-3 product-img mx-auto h-48 object-contain" alt="Ultrabox Max" />
+      </div>
+      <div class="neo-card-body">
+        <h5 class="fw-bold fs-4">Ultrabox Max</h5>
+        <div class="mt-3 mb-3 d-flex flex-column gap-3">
+          <div class="d-flex align-items-center justify-content-between gap-2 border-bottom border-blue pb-2">
+             <span class="text-sm font-semibold whitespace-nowrap">Remote Control</span>
+             <div class="d-flex text-mustard">
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 text-gray-300"></i>
+             </div>
+          </div>
+          <div class="d-flex align-items-center justify-content-between gap-2 border-bottom border-blue pb-2">
+             <span class="text-sm font-semibold whitespace-nowrap">Extended Battery</span>
+             <div class="d-flex text-mustard">
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-mustard"></i>
+             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- A Day With Ultrabox -->
+<section class="container py-5 position-relative z-10 mt-5" data-aos="fade-up">
+  <h2 class="text-center fw-bold mb-5 display-6 text-red">A Day With Ultrabox</h2>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="neo-card">
+        <div class="neo-card-header bg-mustard py-4">
+          <i data-lucide="sun" class="w-12 h-12 text-blue"></i>
+        </div>
+        <div class="neo-card-body text-center">
+          <h5 class="fw-bold fs-4">Morning</h5>
+          <div class="w-16 h-1 bg-blue mx-auto my-3 rounded"></div>
+          <p class="mt-2 text-body fw-medium">Leaves home with GPS tracking enabled.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="neo-card">
+        <div class="neo-card-header bg-beige py-4">
+          <i data-lucide="book-open" class="w-12 h-12 text-blue"></i>
+        </div>
+        <div class="neo-card-body text-center">
+          <h5 class="fw-bold fs-4">School Time</h5>
+          <div class="w-16 h-1 bg-blue mx-auto my-3 rounded"></div>
+          <p class="mt-2 text-body fw-medium">AI assists organization & interaction.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="neo-card">
+        <div class="neo-card-header bg-red py-4">
+          <i data-lucide="bell-ring" class="w-12 h-12 text-white"></i>
+        </div>
+        <div class="neo-card-body text-center">
+          <h5 class="fw-bold fs-4 text-red">Safety Moment</h5>
+          <div class="w-16 h-1 bg-red mx-auto my-3 rounded"></div>
+          <p class="mt-2 text-body fw-medium">Parent alerted instantly if needed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Ultrabox? -->
+<section id="features" class="container py-5 position-relative z-10 mt-5" data-aos="fade-up">
+  <h2 class="text-center fw-bold mb-5 display-5 text-blue">Why Ultrabox?</h2>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="neo-split-card">
+        <div class="neo-split-top">
+          <i data-lucide="brain-circuit" class="w-16 h-16 text-blue"></i>
+        </div>
+        <div class="neo-split-bottom bg-beige">
+          <h5 class="fw-bold text-blue">AI & EQ</h5>
+          <p class="mt-2 text-blue fw-medium">Interactive communication that adapts to your child’s mood and learning needs.</p>
+          <div class="neo-split-lines">
+            <div class="neo-split-line"></div>
+            <div class="neo-split-line"></div>
+            <div class="neo-split-line"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="neo-split-card">
+        <div class="neo-split-top">
+          <i data-lucide="map-pin" class="w-16 h-16 text-blue"></i>
+        </div>
+        <div class="neo-split-bottom bg-red">
+          <h5 class="fw-bold text-beige">GPS & Face ID</h5>
+          <p class="mt-2 text-beige fw-medium">Real‑time tracking and secure access only for authorized users.</p>
+          <div class="neo-split-lines">
+            <div class="neo-split-line bg-beige"></div>
+            <div class="neo-split-line bg-beige"></div>
+            <div class="neo-split-line bg-beige"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="neo-split-card">
+        <div class="neo-split-top">
+          <i data-lucide="shield" class="w-16 h-16 text-blue"></i>
+        </div>
+        <div class="neo-split-bottom bg-mustard">
+          <h5 class="fw-bold text-blue">Defense Build</h5>
+          <p class="mt-2 text-blue fw-medium">Lightweight metal body with a deterrent alert system for enhanced safety.</p>
+          <div class="neo-split-lines">
+            <div class="neo-split-line"></div>
+            <div class="neo-split-line"></div>
+            <div class="neo-split-line"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Safety & Privacy -->
+<section class="container py-5 position-relative z-10 mt-5" data-aos="fade-up">
+  <h2 class="fw-bold text-center mb-3 display-6 text-red">Safety & Privacy First</h2>
+  <p class="text-center fs-5 mb-5 max-w-2xl mx-auto text-body">
+    Designed with uncompromising security, privacy, and child safety at its core.
+  </p>
+  <div class="row g-4 justify-content-center">
+    <div class="col-md-6 col-lg-3">
+      <div class="neo-split-card">
+        <div class="neo-split-top py-4">
+          <i data-lucide="lock" class="w-10 h-10 text-blue"></i>
+        </div>
+        <div class="neo-split-bottom bg-mustard">
+          <h6 class="fw-bold text-blue">Secure Data</h6>
+          <p class="text-sm mt-2 text-blue fw-medium">Facial recognition data is processed securely.</p>
+          <div class="neo-split-lines">
+            <div class="neo-split-line"></div>
+            <div class="neo-split-line"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="neo-split-card">
+        <div class="neo-split-top py-4">
+          <i data-lucide="radio" class="w-10 h-10 text-blue"></i>
+        </div>
+        <div class="neo-split-bottom bg-beige">
+          <h6 class="fw-bold text-red">Encrypted GPS</h6>
+          <p class="text-sm mt-2 text-blue fw-medium">Location tracking is heavily protected.</p>
+          <div class="neo-split-lines">
+            <div class="neo-split-line"></div>
+            <div class="neo-split-line"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="neo-split-card">
+        <div class="neo-split-top py-4">
+          <i data-lucide="smile" class="w-10 h-10 text-blue"></i>
+        </div>
+        <div class="neo-split-bottom bg-red">
+          <h6 class="fw-bold text-beige">Child-Safe Build</h6>
+          <p class="text-sm mt-2 text-beige fw-medium">Rounded edges and insulated materials.</p>
+          <div class="neo-split-lines">
+            <div class="neo-split-line bg-beige"></div>
+            <div class="neo-split-line bg-beige"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="neo-split-card">
+        <div class="neo-split-top py-4">
+          <i data-lucide="signal" class="w-10 h-10 text-blue"></i>
+        </div>
+        <div class="neo-split-bottom bg-mustard">
+          <h6 class="fw-bold text-blue">Offline Ready</h6>
+          <p class="text-sm mt-2 text-blue fw-medium">Continues working even with weak signals.</p>
+          <div class="neo-split-lines">
+            <div class="neo-split-line"></div>
+            <div class="neo-split-line"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing" class="container py-5 position-relative z-10 mt-5">
+  <div class="pricing-card-neo max-w-3xl mx-auto text-center">
+    <div class="pricing-badge">Limited Time!</div>
+    
+    <div class="d-inline-flex align-items-center justify-content-center gap-2 mb-2">
+      <i data-lucide="tag" class="w-8 h-8 text-red"></i>
+      <h2 class="fw-bold display-5 text-blue mb-0" style="text-decoration: underline; text-decoration-color: var(--mustard); text-underline-offset: 8px;">Pre‑Book Offer</h2>
+    </div>
+    
+    <p class="mt-3 fs-5 text-blue fw-semibold">Secure your exclusive discount today</p>
+    
+    <div class="display-3 fw-bold text-red mt-4 price-text-animated">₹14,100</div>
+    <p class="text-decoration-line-through fs-5 text-body opacity-75 mt-2 mb-4">₹15,000</p>
+    
+    <div class="row justify-content-center mt-4 mb-5">
+      <div class="col-md-8 text-start mx-auto p-4 rounded-4" style="background-color: var(--mustard); border: 3px solid var(--blue); box-shadow: 4px 4px 0 var(--blue);">
+        <ul class="list-unstyled fs-5 space-y-3 font-bold text-blue mb-0">
+          <li class="d-flex align-items-center gap-3">
+            <i data-lucide="check-circle-2" class="text-red w-6 h-6"></i> 6% Pre‑Booking Discount
+          </li>
+          <li class="d-flex align-items-center gap-3">
+            <i data-lucide="check-circle-2" class="text-red w-6 h-6"></i> E‑Voucher & Card Offers
+          </li>
+          <li class="d-flex align-items-center gap-3">
+            <i data-lucide="check-circle-2" class="text-red w-6 h-6"></i> Free Future Updates
+          </li>
+        </ul>
+      </div>
+    </div>
+    
+    <button class="btn btn-main btn-lg rounded-pill px-5 py-3 fw-bold fs-4 w-full md:w-auto" style="border: 3px solid #111; box-shadow: 4px 4px 0 #111;">
+      Secure Pre‑Booking
+    </button>
+  </div>
+</section>
+
+<!-- Specs & What's Inside -->
+<section class="container py-5 position-relative z-10 mt-4" data-aos="fade-up">
+  <div class="d-flex justify-content-center mb-5">
+    <h2 class="fw-bold display-5 text-blue px-4 py-2" style="background: var(--white); border: 4px solid var(--blue); box-shadow: 6px 6px 0 var(--blue); border-radius: 1rem; transform: rotate(-1deg);">Specs & What’s Inside</h2>
+  </div>
+  
+  <div class="row justify-content-center g-5 mt-2">
+    <!-- Specs Card -->
+    <div class="col-lg-5">
+      <div class="neo-card h-100" style="background-color: var(--white); border: 4px solid var(--blue); box-shadow: 8px 8px 0 var(--blue);">
+        <div class="neo-card-header bg-beige" style="border-bottom: 4px solid var(--blue);">
+          <div class="d-flex align-items-center gap-3">
+            <div class="bg-blue text-white p-3 rounded-circle d-flex align-items-center justify-content-center" style="border: 2px solid var(--blue); box-shadow: 2px 2px 0 var(--blue);">
+              <i data-lucide="bar-chart-3" class="w-8 h-8"></i>
+            </div>
+            <h4 class="fw-bold mb-0 text-blue fs-3">Product Specs</h4>
+          </div>
+        </div>
+        <div class="neo-card-body p-4 p-md-5 bg-white">
+          <div class="spec-item">
+            <span>Weight</span>
+            <strong>~3.5 kg</strong>
+          </div>
+          <div class="spec-item">
+            <span>Battery Life</span>
+            <strong>Full School Day</strong>
+          </div>
+          <div class="spec-item">
+            <span>Material</span>
+            <strong>Lightweight Alloy</strong>
+          </div>
+          <div class="spec-item">
+            <span>Connectivity</span>
+            <strong>GPS + Bluetooth</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- What's in the Box Card -->
+    <div class="col-lg-5">
+      <div class="neo-card h-100" style="background-color: var(--white); border: 4px solid var(--blue); box-shadow: 8px 8px 0 var(--blue); transform: rotate(1deg);">
+        <div class="neo-card-header bg-red" style="border-bottom: 4px solid var(--blue);">
+          <div class="d-flex align-items-center gap-3">
+            <div class="bg-mustard text-blue p-3 rounded-circle d-flex align-items-center justify-content-center" style="border: 2px solid var(--blue); box-shadow: 2px 2px 0 var(--blue);">
+              <i data-lucide="package" class="w-8 h-8"></i>
+            </div>
+            <h4 class="fw-bold mb-0 text-white fs-3">What’s in the Box</h4>
+          </div>
+        </div>
+        <div class="neo-card-body p-4 p-md-5" style="background-color: var(--white);">
+          <ul class="box-list">
+            <li><i data-lucide="briefcase" class="w-6 h-6 text-red"></i> Ultrabox Smart Unit</li>
+            <li><i data-lucide="plug-zap" class="w-6 h-6 text-red"></i> Charging Cable</li>
+            <li><i data-lucide="shield-alert" class="w-6 h-6 text-red"></i> Safety Manual</li>
+            <li><i data-lucide="file-check-2" class="w-6 h-6 text-red"></i> Warranty Card</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Us -->
+<section id="about" class="container py-5 position-relative z-10 mt-5">
+  <div class="row align-items-center g-5">
+    <div class="col-lg-6" data-aos="fade-right">
+      <div class="about-video">
+        <video autoplay muted loop playsinline>
+          <source src="./assets/video/hero-video.mp4" type="video/mp4" />
+        </video>
+        <div class="video-label d-flex align-items-center gap-2">
+          <i data-lucide="play-circle" class="w-5 h-5 text-red"></i> Real-world usage
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6 about-text" data-aos="fade-left">
+      <div class="d-inline-flex align-items-center gap-2 bg-mustard text-blue px-4 py-2 fw-bold mb-3" style="border: 2px solid var(--blue); border-radius: 20px; box-shadow: 3px 3px 0 var(--blue);">
+        <i data-lucide="info" class="w-5 h-5 text-red"></i> About Us
+      </div>
+      <h2 class="fw-bold display-5 mt-3 text-blue" style="text-shadow: 3px 3px 0 rgba(30,69,159,0.1);">
+        Building the Future of <br/><span class="text-red">Safe Childhood</span>
+      </h2>
+      <p class="mt-4 fs-5 leading-relaxed text-blue fw-medium">
+        Ultrachamps is a child-centric innovation company focused on blending
+        <strong class="text-red" style="text-decoration: underline; text-underline-offset: 4px;">AI, safety, and thoughtful design</strong> to empower the next generation.
+      </p>
+      <div class="d-flex flex-column flex-sm-row gap-4 mt-5">
+        <div class="neo-card w-100 p-4" style="border-width: 3px; transform: rotate(-1deg);">
+          <div class="bg-beige text-blue mb-3 rounded-circle d-flex align-items-center justify-content-center" style="width: 56px; height: 56px; border: 2px solid var(--blue); box-shadow: 3px 3px 0 var(--blue);">
+            <i data-lucide="cpu" class="w-6 h-6"></i>
+          </div>
+          <strong class="fs-4 text-blue d-block mb-1">AI-First</strong>
+          <span class="text-sm text-blue fw-bold">Child-safe intelligence</span>
+        </div>
+        <div class="neo-card w-100 p-4" style="border-width: 3px; transform: rotate(1deg);">
+          <div class="bg-red text-white mb-3 rounded-circle d-flex align-items-center justify-content-center" style="width: 56px; height: 56px; border: 2px solid var(--blue); box-shadow: 3px 3px 0 var(--blue);">
+            <i data-lucide="pen-tool" class="w-6 h-6 text-mustard"></i>
+          </div>
+          <strong class="fs-4 text-red d-block mb-1">Design-Led</strong>
+          <span class="text-sm text-blue fw-bold">Built for comfort & trust</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="container py-5 position-relative z-10 mt-4" data-aos="fade-up">
+  <h2 class="fw-bold text-center mb-5 display-6 text-blue">Frequently Asked Questions</h2>
+  
+  <div class="signpost-container">
+    <div class="sign-pole"></div>
+    
+    <!-- Left pointing sign -->
+    <div class="sign-wrapper left-pointing">
+      <div class="sign bg-blue" style="transform: rotate(-2deg);">
+        <i data-lucide="help-circle" class="w-6 h-6"></i> What age group is Ultrabox for?
+      </div>
+      <div class="sign-answer">
+        Ideal for children between the ages of 6 and 14 years old.
+      </div>
+    </div>
+    
+    <!-- Right pointing sign -->
+    <div class="sign-wrapper right-pointing">
+      <div class="sign bg-red" style="transform: rotate(3deg);">
+        What is the battery life? <i data-lucide="battery-charging" class="w-6 h-6"></i>
+      </div>
+      <div class="sign-answer">
+        Designed to last up to a full school day on a single charge.
+      </div>
+    </div>
+    
+    <!-- Left pointing sign -->
+    <div class="sign-wrapper left-pointing">
+      <div class="sign bg-mustard text-blue" style="transform: rotate(-1deg);">
+        <i data-lucide="wifi" class="w-6 h-6"></i> Is internet required?
+      </div>
+      <div class="sign-answer">
+        Only for advanced features like live GPS and remote AI updates.
+      </div>
+    </div>
+    
+    <!-- Rounded sign (neutral) -->
+    <div class="sign-wrapper rounded-sign">
+      <div class="sign bg-blue" style="transform: rotate(2deg);">
+        Is a warranty included? <i data-lucide="shield-check" class="w-6 h-6"></i>
+      </div>
+      <div class="sign-answer">
+        Yes, every unit comes with a comprehensive 1‑year warranty.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section id="team" class="container py-5 position-relative z-10 mt-4">
+  <h2 class="text-center fw-bold mb-5 display-6 text-blue">Meet the Team</h2>
+  
+  <div class="team-stack-container">
+    <!-- Card 1 -->
+    <div class="team-stack-card" style="background-color: #388E3C; transform: rotate(-3deg);">
+      <div class="team-sticker">
+        <i data-lucide="star" class="w-6 h-6"></i>
+      </div>
+      <div class="team-card-title">Siddharth<br/>Gautam</div>
+      <ul class="team-card-role">
+        <li><i data-lucide="chevron-right" class="w-4 h-4"></i> Founder & CEO</li>
+      </ul>
+    </div>
+    
+    <!-- Card 2 -->
+    <div class="team-stack-card" style="background-color: #4285F4; transform: rotate(2deg);">
+      <div class="team-sticker" style="top: -20px; right: auto; left: -10px;">
+        <i data-lucide="zap" class="w-6 h-6"></i>
+      </div>
+      <div class="team-card-title">Anahita<br/>Arora</div>
+      <ul class="team-card-role">
+        <li><i data-lucide="chevron-right" class="w-4 h-4"></i> Co‑Founder</li>
+      </ul>
+    </div>
+    
+    <!-- Card 3 -->
+    <div class="team-stack-card" style="background-color: #F57C00; transform: rotate(-1deg); z-index: 2;">
+      <div class="team-card-title">Koustav<br/>Garg</div>
+      <ul class="team-card-role">
+        <li><i data-lucide="chevron-right" class="w-4 h-4"></i> CFO</li>
+      </ul>
+    </div>
+    
+    <!-- Card 4 -->
+    <div class="team-stack-card" style="background-color: #D32F2F; transform: rotate(4deg);">
+      <div class="team-sticker" style="top: -10px; right: -20px; width: 40px; height: 40px;">
+        <i data-lucide="heart" class="w-5 h-5"></i>
+      </div>
+      <div class="team-card-title">Jayaditaya<br/>Bishnoi</div>
+      <ul class="team-card-role">
+        <li><i data-lucide="chevron-right" class="w-4 h-4"></i> CMO</li>
+      </ul>
+    </div>
+    
+    <!-- Card 5 -->
+    <div class="team-stack-card" style="background-color: #9C27B0; transform: rotate(-2deg);">
+      <div class="team-card-title">Mehul</div>
+      <ul class="team-card-role">
+        <li><i data-lucide="chevron-right" class="w-4 h-4"></i> CTO</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-5 mt-5 text-center position-relative z-10" style="border-top: 1px solid rgba(30, 69, 159, 0.2);">
+  <div class="d-flex align-items-center justify-content-center gap-2 text-blue">
+    <i data-lucide="box" class="w-6 h-6"></i>
+    <h4 class="fw-bold mb-0">Ultrabox</h4>
+  </div>
+</footer>
+
+<!-- Sticky Mobile CTA -->
+<div class="sticky-cta d-md-none p-3 text-center">
+  <a href="#pricing" class="btn btn-main w-100 rounded-pill py-3 fw-bold shadow-lg">Pre‑Book @ ₹14,100</a>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Initialize AOS
+  AOS.init({ once: true, offset: 50, duration: 600 });
+
+  // Initialize Lucide Icons
+  lucide.createIcons();
+
+  // Scroll progress
+  window.addEventListener('scroll', () => {
+    const scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('progress').style.width = scrolled + '%';
+  });
+</script>
+</body>
+</html>
